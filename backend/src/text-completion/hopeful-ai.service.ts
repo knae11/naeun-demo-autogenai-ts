@@ -1,10 +1,7 @@
 import { faker } from "@faker-js/faker";
 import { Injectable } from "@nestjs/common";
 import { ActivityService } from "src/activity/activity.service";
-
-interface HopefulAiResponse {
-    text: string;
-}
+import { AiResponse } from "./dto/ai-response.interface";
 
 const minResponseTime = 50;
 const maxResponseTime = 100;
@@ -16,7 +13,7 @@ export class HopefulAiService {
 
     // This method stubs out making a post request to an actual LLM.
     // Instead we just return some dummy text.
-    public async makePostRequest(prompt: string, action: string): Promise<HopefulAiResponse> {
+    public async makePostRequest(prompt: string, action: string): Promise<AiResponse> {
         await this.activityService.recordActivity(action, "hopeful-ai");
         const text = await this.generateText(prompt);
         return { text };

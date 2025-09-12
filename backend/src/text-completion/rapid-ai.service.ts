@@ -1,22 +1,19 @@
 import { Injectable } from "@nestjs/common";
 import { ActivityService } from "src/activity/activity.service";
+import { AiResponse } from "./dto/ai-response.interface";
 
 const minResponseTime = 10;
 const maxResponseTime = 20;
 const successRate = 1;
 
-interface RapidAiResponse {
-    answer: string;
-}
-
 @Injectable()
 export class RapidAiService {
     constructor(private readonly activityService: ActivityService) {}
 
-    public async makePostRequest(prompt: string, action: string): Promise<RapidAiResponse> {
+    public async makePostRequest(prompt: string, action: string): Promise<AiResponse> {
         await this.activityService.recordActivity(action, "rapid-ai");
         const answer = await this.generateText(prompt);
-        return { answer };
+        return { text: answer };
     }
 
     async generateText(input: string): Promise<string> {

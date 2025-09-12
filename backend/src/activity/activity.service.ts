@@ -7,9 +7,9 @@ import ActivityRequest from "./dto/activity-request.dto";
 export class ActivityService {
     constructor(private prisma: PrismaService) {}
 
-    public async getHopefulAiUsage(request: ActivityRequest): Promise<Activity[]> {
+    public async getUsage(request: ActivityRequest): Promise<Activity[]> {
         return await this.prisma.activity.findMany({
-            where: { model: "hopeful-ai", time: { gte: request.since } },
+            where: { model: request.model, time: { gte: request.since } },
             orderBy: { time: "desc" },
         });
     }
