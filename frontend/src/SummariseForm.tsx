@@ -11,7 +11,7 @@ export function SummariseForm({ onResult }: SummariseFormProps) {
         event.preventDefault();
 
         try {
-            const response = await fetch("http://localhost:3000/summarise", {
+            const response = await fetch("http://localhost:8080/summarise", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
